@@ -15,6 +15,7 @@
     'cuenta/cambiar-plan': ['Cambiar plan', 'modern'],
     'cuenta/configuracion': ['Configuración', 'modern'],
     'cuenta/cerrar-sesion': ['Cerrar sesión', 'modern'],
+    'cuenta/sesion-cerrada': ['Sesión cerrada', 'auth'],
     'inicio/resumen': ['', 'home'],
     'inicio/acciones': ['Nuevo registro', 'modern'],
     'inicio/alertas': ['Alertas', 'modern'],
@@ -67,7 +68,7 @@
   const publicRoutes = new Set([
     'cuenta/iniciar-sesion', 'cuenta/registrar-usuario', 'cuenta/registrar-granja',
     'cuenta/seleccionar-plan', 'cuenta/confirmar-registro', 'cuenta/recuperar-contrasena',
-    'cuenta/validar-codigo', 'cuenta/nueva-contrasena', 'cuenta/contrasena-restablecida'
+    'cuenta/validar-codigo', 'cuenta/nueva-contrasena', 'cuenta/contrasena-restablecida', 'cuenta/sesion-cerrada'
   ]);
   const navRoutes = {
     inicio: 'inicio/resumen', animales: 'animales/listado', lotes: 'lotes/listado',
@@ -83,6 +84,8 @@
   }
   async function render(route) {
     if (!Object.hasOwn(routes, route)) route = 'cuenta/iniciar-sesion';
+    const isPublic = publicRoutes.has(route);
+    if (!isPublic && !window.MiGranjaAuth?.currentUser()) route = 'cuenta/iniciar-sesion';
     const [label, kind] = routes[route];
     const response = await fetch(`screens/${route}.html`, { cache: 'no-store' });
     if (!response.ok) throw new Error(`No se pudo cargar ${route}`);
@@ -116,6 +119,7 @@
   }
   function go(route, replace = false) {
     if (!Object.hasOwn(routes, route)) return;
+    if (!publicRoutes.has(route) && !window.MiGranjaAuth?.currentUser()) route = 'cuenta/iniciar-sesion';
     if (current && current !== route) previous = current;
     const url = new URL(location.href);
     url.searchParams.set('screen', route);

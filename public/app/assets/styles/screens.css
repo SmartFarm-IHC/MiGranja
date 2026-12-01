@@ -89,3 +89,15 @@
   .quick-actions .btn { min-width: 0; }
   .screen-footer { margin-top: 16px; padding-top: 8px; padding-bottom: 18px; }
 }
+
+/* Mensajes de validación del flujo de cuenta */
+.form-feedback {
+  color: #a33d2f;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin: 0;
+}
+.form-feedback[hidden] { display: none; }
+
+/* Estados vacíos y acceso de demostración */
+.empty-state{padding:22px 16px;text-align:center;color:var(--muted,#777);background:var(--cream,#f7f3ed);border-radius:14px;font-size:14px;line-height:1.5}.demo-access{margin:4px 0 0;padding:12px 14px;border-radius:12px;background:var(--cream,#f7f3ed);color:var(--ink,#333);font-size:12px;line-height:1.6;text-align:center}.demo-access strong{font-weight:800}
