@@ -312,3 +312,92 @@ h1, h2, h3 { font-family: "Nunito", sans-serif; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ========================================
+   VIDEOS DE PRESENTACIÓN
+======================================== */
+
+.videos-section {
+  background: var(--cream-100);
+}
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.video-card {
+  overflow: hidden;
+  border: 1px solid #eadfd2;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(56, 39, 29, .07);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--brown-900);
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-card-copy {
+  padding: 24px 26px 27px;
+}
+
+.video-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  color: var(--green-700);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.video-card-copy h3 {
+  margin: 0 0 8px;
+  color: var(--brown-900);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.video-card-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Diseño responsive */
+
+@media (max-width: 720px) {
+  .videos-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .video-card-copy {
+    padding: 21px 20px 23px;
+  }
+}
